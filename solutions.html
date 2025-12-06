@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Islamic Solutions for Family Issues | Shaykh Atif Ahmed's Guidance</title>
+    <meta name="description" content="Discover the Islamic framework for solving family problems through spirituality, proper roles, and Prophetic wisdom. Build a peaceful, unified family home.">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Animation Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/splitting@1.0.6/dist/splitting.css">
+    <script src="https://unpkg.com/splitting@1.0.6/dist/splitting.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.4.3/echarts.min.js"></script>
+    
+    <style>
+        :root {
+            --primary-teal: #2C5F5D;
+            --warm-gold: #D4AF37;
+            --soft-sage: #9CAF88;
+            --warm-cream: #FAF7F0;
+            --charcoal: #2D3748;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--warm-cream);
+            color: var(--charcoal);
+            line-height: 1.6;
+        }
+        
+        .font-display {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .font-arabic {
+            font-family: 'Amiri', serif;
+        }
+        
+        .bg-pattern {
+            background-image: url('resources/islamic-pattern-bg.png');
+            background-size: 200px 200px;
+            background-repeat: repeat;
+            background-opacity: 0.1;
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, var(--primary-teal) 0%, var(--soft-sage) 100%);
+        }
+        
+        .text-gradient {
+            background: linear-gradient(135deg, var(--primary-teal), var(--warm-gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(44, 95, 93, 0.15);
+        }
+        
+        .reveal-text {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: var(--warm-gold);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .role-card {
+            transition: all 0.3s ease;
+            cursor: pointer;
+            perspective: 1000px;
+        }
+        
+        .role-card:hover {
+            transform: scale(1.05);
+        }
+        
+        .role-card.flipped .role-inner {
+            transform: rotateY(180deg);
+        }
+        
+        .role-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        
+        .role-front, .role-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 0.75rem;
+            padding: 2rem;
+        }
+        
+        .role-back {
+            transform: rotateY(180deg);
+        }
+        
+        .pillar {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .pillar:hover {
+            transform: scale(1.05);
+        }
+        
+        .pillar.active {
+            transform: scale(1.1);
+            box-shadow: 0 10px 30px rgba(44, 95, 93, 0.3);
+        }
+    </style>
+</head>
+<body class="bg-pattern">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white/90 backdrop-blur-sm z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <h1 class="font-display text-xl font-bold text-gradient">حكمة الأسرة</h1>
+                    <span class="ml-2 text-sm text-gray-600">Family Wisdom</span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="index.html" class="nav-link text-gray-600 hover:text-gray-900">Home</a>
+                        <a href="causes.html" class="nav-link text-gray-600 hover:text-gray-900">Causes</a>
+                        <a href="solutions.html" class="nav-link text-gray-900 font-medium">Solutions</a>
+                        <a href="resources.html" class="nav-link text-gray-600 hover:text-gray-900">Resources</a>
+                    </div>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-gray-600 hover:text-gray-900">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="index.html" class="block px-3 py-2 text-gray-600 hover:text-gray-900">Home</a>
+                <a href="causes.html" class="block px-3 py-2 text-gray-600 hover:text-gray-900">Causes</a>
+                <a href="solutions.html" class="block px-3 py-2 text-gray-900 font-medium">Solutions</a>
+                <a href="resources.html" class="block px-3 py-2 text-gray-600 hover:text-gray-900">Resources</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-[60vh] flex items-center justify-center overflow-hidden pt-16">
+        <div class="absolute inset-0 hero-gradient opacity-90"></div>
+        <div class="absolute inset-0">
+            <img src="https://kimi-web-img.moonshot.cn/img/img.freepik.com/403ecca7e2109fe86cd9c76b1fe8481cf032b654.jpg" 
+                 alt="Muslim family unity" 
+                 class="w-full h-full object-cover opacity-30">
+        </div>
+        
+        <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 reveal-text" data-splitting>
+                Islamic Solutions for Family Unity
+            </h1>
+            <p class="text-xl md:text-2xl text-white/90 mb-8 reveal-text font-light">
+                Discover the divine framework that transforms houses into homes and builds lasting family bonds
+            </p>
+        </div>
+    </section>
+
+    <!-- Four Pillars Introduction -->
+    <section class="py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="font-display text-3xl md:text-4xl font-bold text-gradient mb-8 reveal-text">
+                    The Four Pillars of Islamic Family
+                </h2>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto reveal-text">
+                    Shaykh Atif Ahmed explains that the ideal Islamic family is built on four essential pillars. When these align, the home becomes a miniature reflection of a just and peaceful society.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="pillar bg-gradient-to-br from-teal-50 to-teal-100 p-8 rounded-xl border-2 border-teal-200 text-center" onclick="showPillar(1)">
+                    <div class="w-16 h-16 bg-teal-200 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl">🕌</span>
+                    </div>
+                    <h3 class="font-display text-lg font-semibold text-teal-800 mb-2">Spirituality</h3>
+                    <p class="text-teal-700 text-sm font-arabic">Ruhaniyat</p>
+                    <p class="text-teal-600 text-xs mt-2">A home connected to Allah through remembrance</p>
+                </div>
+                
+                <div class="pillar bg-gradient-to-br from-yellow-50 to-yellow-100 p-8 rounded-xl border-2 border-yellow-200 text-center" onclick="showPillar(2)">
+                    <div class="w-16 h-16 bg-yellow-200 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl">⚖️</span>
+                    </div>
+                    <h3 class="font-display text-lg font-semibold text-yellow-800 mb-2">Administration</h3>
+                    <p class="text-yellow-700 text-sm font-arabic">Idarah</p>
+                    <p class="text-yellow-600 text-xs mt-2">A clear structure of responsibilities</p>
+                </div>
+                
+                <div class="pillar bg-gradient-to-br from-green-50 to-green-100 p-8 rounded-xl border-2 border-green-200 text-center" onclick="showPillar(3)">
+                    <div class="w-16 h-16 bg-green-200 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl">📚</span>
+                    </div>
+                    <h3 class="font-display text-lg font-semibold text-green-800 mb-2">Intellectual Balance</h3>
+                    <p class="text-green-700 text-sm font-arabic">Fikr</p>
+                    <p class="text-green-600 text-xs mt-2">A shared understanding of values and goals</p>
+                </div>
+                
+                <div class="pillar bg-gradient-to-br from-purple-50 to-purple-100 p-8 rounded-xl border-2 border-purple-200 text-center" onclick="showPillar(4)">
+                    <div class="w-16 h-16 bg-purple-200 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl">🌳</span>
+                    </div>
+                    <h3 class="font-display text-lg font-semibold text-purple-800 mb-2">Lineage</h3>
+                    <p class="text-purple-700 text-sm font-arabic">Nasab</p>
+                    <p class="text-purple-600 text-xs mt-2">A sense of belonging and identity</p>
+                </div>
+            </div>
+            
+            <!-- Pillar Details -->
+            <div id="pillar-details" class="mt-12 bg-gray-50 rounded-xl p-8 hidden">
+                <div id="pillar-content">
+                    <!-- Content will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Family Roles Comparison Tool -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="font-display text-3xl md:text-4xl font-bold text-gradient mb-6">
+                    Islamic Family Roles Framework
+                </h2>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+                    Islam assigns roles that balance authority with compassion. Click each role to understand its divine responsibilities and rights.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Father Role -->
+                <div class="role-card h-96" onclick="flipCard(this, 'father')">
+                    <div class="role-inner h-full">
+                        <div class="role-front bg-gradient-to-br from-blue-50 to-blue-100 border-2 border-blue-200">
+                            <div class="text-center">
+                                <div class="w-20 h-20 bg-blue-200 rounded-full flex items-center justify-center mx-auto mb-4">
+                                    <span class="text-3xl">👨</span>
+                                </div>
+                                <h3 class="font-display text-xl font-semibold text-blue-800 mb-2">The Father</h3>
+                                <p class="text-blue-600 text-sm mb-4">Guardian, Provider, and Moral Leader</p>
+                                <div class="text-blue-500 text-xs">
+                                    <p>Click to explore responsibilities</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="role-back bg-gradient-to-br from-blue-100 to-blue-200 border-2 border-blue-300">
+                            <div class="text-center">
+                                <h3 class="font-display text-lg font-semibold text-blue-800 mb-4">Father's Responsibilities</h3>
+                                <div class="text-left text-sm text-blue-700 space-y-2">
+                                    <p><strong>Guardianship:</strong> Protect the family from spiritual and physical harm</p>
+                                    <p><strong>Provision:</strong> Ensure halal sustenance and comfortable living</p>
+                                    <p><strong>Moral Leadership:</strong> Lead by example in Islamic practices</p>
+                                    <p><strong>Education:</strong> Ensure proper Islamic education for children</p>
+                                    <p><strong>Justice:</strong> Treat all family members with fairness</p>
+                                </div>
+                                <div class="mt-4 text-xs text-blue-600">
+                                    <p>Leadership must be rooted in mercy, not dominance</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mother Role -->
+                <div class="role-card h-96" onclick="flipCard(this, 'mother')">
+                    <div class="role-inner h-full">
+                        <div class="role-front bg-gradient-to-br from-pink-50 to-pink-100 border-2 border-pink-200">
+                            <div class="text-center">
+                                <div class="w-20 h-20 bg-pink-200 rounded-full flex items-center justify-center mx-auto mb-4">
+                                    <span class="text-3xl">👩</span>
+                                </div>
+                                <h3 class="font-display text-xl font-semibold text-pink-800 mb-2">The Mother</h3>
+                                <p class="text-pink-600 text-sm mb-4">Source of Nurturing and Emotional Guidance</p>
+                                <div class="text-pink-500 text-xs">
+                                    <p>Click to explore responsibilities</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="role-back bg-gradient-to-br from-pink-100 to-pink-200 border-2 border-pink-300">
+                            <div class="text-center">
+                                <h3 class="font-display text-lg font-semibold text-pink-800 mb-4">Mother's Responsibilities</h3>
+                                <div class="text-left text-sm text-pink-700 space-y-2">
+                                    <p><strong>Nurturing:</strong> Provide emotional security and comfort</p>
+                                    <p><strong>Education:</strong> First teacher of Islamic values and character</p>
+                                    <p><strong>Wisdom:</strong> Guide family with intuition and emotional intelligence</p>
+                                    <p><strong>Stability:</strong> Create a peaceful home environment</p>
+                                    <p><strong>Connection:</strong> Maintain family bonds and relationships</p>
+                                </div>
+                                <div class="mt-4 text-xs text-pink-600">
+                                    <p>Her influence shapes the child's identity and faith</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Children Role -->
+                <div class="role-card h-96" onclick="flipCard(this, 'children')">
+                    <div class="role-inner h-full">
+                        <div class="role-front bg-gradient-to-br from-green-50 to-green-100 border-2 border-green-200">
+                            <div class="text-center">
+                                <div class="w-20 h-20 bg-green-200 rounded-full flex items-center justify-center mx-auto mb-4">
+                                    <span class="text-3xl">👶</span>
+                                </div>
+                                <h3 class="font-display text-xl font-semibold text-green-800 mb-2">The Children</h3>
+                                <p class="text-green-600 text-sm mb-4">Bearers of Lineage and Future Link</p>
+                                <div class="text-green-500 text-xs">
+                                    <p>Click to explore responsibilities</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="role-back bg-gradient-to-br from-green-100 to-green-200 border-2 border-green-300">
+                            <div class="text-center">
+                                <h3 class="font-display text-lg font-semibold text-green-800 mb-4">Children's Responsibilities</h3>
+                                <div class="text-left text-sm text-green-700 space-y-2">
+                                    <p><strong>Respect:</strong> Honor and obey parents in all matters</p>
+                                    <p><strong>Service:</strong> Help with household responsibilities</p>
+                                    <p><strong>Prayer:</strong> Make dua for parents' well-being</p>
+                                    <p><strong>Character:</strong> Uphold family honor and Islamic values</p>
+                                    <p><strong>Legacy:</strong> Continue the family's Islamic tradition</p>
+                                </div>
+                                <div class="mt-4 text-xs text-green-600">
+                                    <p>They are the link between past and future generations</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Practical Implementation -->
+    <section class="py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="font-display text-3xl md:text-4xl font-bold text-gradient mb-6">
+                    Practical Implementation Strategies
+                </h2>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+                    Transform your family dynamics with these actionable steps based on Islamic principles and Prophetic wisdom.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12">
+                <div>
+                    <img src="https://kimi-web-img.moonshot.cn/img/img.freepik.com/15cfb87a590f029c1ba93613cdec07b20e62e98a.jpg" 
+                         alt="Islamic family values" 
+                         class="rounded-xl shadow-lg w-full h-80 object-cover mb-8">
+                </div>
+                
+                <div class="space-y-6">
+                    <div class="border-l-4 border-teal-600 pl-6">
+                        <h3 class="font-display text-xl font-semibold mb-2">Establish Daily Spiritual Practices</h3>
+                        <p class="text-gray-600">Begin with family prayer, even if just one salah together. Add Quranic recitation and dhikr to create a spiritual atmosphere in your home.</p>
+                    </div>
+                    
+                    <div class="border-l-4 border-yellow-600 pl-6">
+                        <h3 class="font-display text-xl font-semibold mb-2">Create Regular Family Meetings</h3>
+                        <p class="text-gray-600">Hold weekly family councils to discuss issues, plan activities, and strengthen bonds. Follow the Prophetic example of consultation (shura).</p>
+                    </div>
+                    
+                    <div class="border-l-4 border-green-600 pl-6">
+                        <h3 class="font-display text-xl font-semibold mb-2">Practice Daily Gratitude</h3>
+                        <p class="text-gray-600">Express specific appreciation to family members daily. The Prophet ﷺ said: "Whoever does not thank people has not thanked Allah."</p>
+                    </div>
+                    
+                    <div class="border-l-4 border-purple-600 pl-6">
+                        <h3 class="font-display text-xl font-semibold mb-2">Set Technology Boundaries</h3>
+                        <p class="text-gray-600">Establish device-free times and spaces in your home. Protect your family from the constant comparison and distraction of social media.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Protection Against Shaytan -->
+    <section class="py-20 bg-gray-900 text-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="font-display text-3xl md:text-4xl font-bold mb-8">
+                Protecting Your Family from Shaytan
+            </h2>
+            
+            <div class="bg-gray-800 rounded-xl p-8 mb-8">
+                <blockquote class="font-display text-xl italic mb-4">
+                    "Shaytan's greatest joy comes when he breaks a family. The devil sends his agents daily, and the one who causes separation between husband and wife is most honored."
+                </blockquote>
+                <cite class="text-gray-400">— Hadith of the Prophet ﷺ</cite>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-gray-800 p-6 rounded-xl">
+                    <div class="text-3xl mb-4">🕌</div>
+                    <h3 class="font-semibold mb-2">Strengthen with Worship</h3>
+                    <p class="text-gray-300 text-sm">Daily salah, Quranic recitation, and dhikr create a protective shield around your family.</p>
+                </div>
+                
+                <div class="bg-gray-800 p-6 rounded-xl">
+                    <div class="text-3xl mb-4">🗣️</div>
+                    <h3 class="font-semibold mb-2">Avoid Gossip</h3>
+                    <p class="text-gray-300 text-sm">Never speak negatively about family members, even under the guise of concern or advice.</p>
+                </div>
+                
+                <div class="bg-gray-800 p-6 rounded-xl">
+                    <div class="text-3xl mb-4">🤝</div>
+                    <h3 class="font-semibold mb-2">Practice Forgiveness</h3>
+                    <p class="text-gray-300 text-sm">Make forgiveness and dua for each other a regular habit in your family relationships.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="py-20 hero-gradient">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="font-display text-3xl md:text-4xl font-bold text-white mb-6">
+                Start Your Family's Transformation Today
+            </h2>
+            <p class="text-xl text-white/90 mb-8">
+                Every step you take toward implementing these solutions is an act of worship that strengthens your family and the entire Ummah.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="resources.html" class="bg-white text-teal-800 px-8 py-4 rounded-lg font-semibold hover:bg-gray-100 transition-all duration-300 transform hover:scale-105">
+                    Get Practical Tools
+                </a>
+                <a href="index.html" class="border-2 border-white text-white px-8 py-4 rounded-lg font-semibold hover:bg-white hover:text-teal-800 transition-all duration-300">
+                    Take Assessment Again
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <div class="mb-6">
+                    <h3 class="font-display text-2xl font-bold text-gradient mb-2">حكمة الأسرة</h3>
+                    <p class="text-gray-400">Family Wisdom in the Light of Islam</p>
+                </div>
+                
+                <div class="border-t border-gray-700 pt-6">
+                    <p class="text-gray-400 mb-4">
+                        "May Allah bless our homes with love, patience, and guidance, and protect them from the whispers of Shaytan."
+                    </p>
+                    <p class="text-sm text-gray-500">
+                        © 2024 Islamic Family Guidance. Educational content based on Shaykh Atif Ahmed's teachings.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize animations
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeAnimations();
+            initializeMobileMenu();
+        });
+
+        function initializeAnimations() {
+            // Initialize Splitting.js for text animations
+            Splitting();
+            
+            // Animate hero text on load
+            anime.timeline({
+                easing: 'easeOutExpo',
+                duration: 1000
+            })
+            .add({
+                targets: '.reveal-text',
+                opacity: [0, 1],
+                translateY: [30, 0],
+                delay: anime.stagger(200)
+            });
+            
+            // Animate cards on scroll
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        anime({
+                            targets: entry.target,
+                            opacity: [0, 1],
+                            translateY: [50, 0],
+                            duration: 800,
+                            easing: 'easeOutQuart'
+                        });
+                    }
+                });
+            });
+            
+            document.querySelectorAll('.card-hover, .role-card, .pillar').forEach(card => {
+                observer.observe(card);
+            });
+        }
+
+        // Mobile Menu
+        function initializeMobileMenu() {
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+        }
+
+        // Show pillar details
+        function showPillar(pillarNumber) {
+            const detailsContainer = document.getElementById('pillar-details');
+            const contentContainer = document.getElementById('pillar-content');
+            
+            // Remove active state from all pillars
+            document.querySelectorAll('.pillar').forEach(pillar => {
+                pillar.classList.remove('active');
+            });
+            
+            // Add active state to selected pillar
+            event.target.closest('.pillar').classList.add('active');
+            
+            const pillarData = {
+                1: {
+                    title: 'Spirituality (Ruhaniyat)',
+                    icon: '🕌',
+                    description: 'The spiritual foundation of an Islamic family is built on regular connection with Allah through prayer, Quranic recitation, and remembrance.',
+                    practices: [
+                        'Family prayer times, especially Fajr and Maghrib',
+                        'Daily Quranic recitation, even if just a few verses',
+                        'Regular dhikr sessions as a family',
+                        'Islamic education and discussion',
+                        'Celebration of religious occasions together'
+                    ],
+                    benefits: [
+                        'Creates peace and tranquility (sukoon) in the home',
+                        'Builds strong moral character in children',
+                        'Provides protection from negative influences',
+                        'Strengthens family bonds through shared worship',
+                        'Establishes Allah as the center of family life'
+                    ]
+                },
+                2: {
+                    title: 'Administration (Idarah)',
+                    icon: '⚖️',
+                    description: 'Islamic family administration provides clear structure, roles, and responsibilities that create order and harmony in the household.',
+                    practices: [
+                        'Clear definition of family roles and responsibilities',
+                        'Regular family meetings for planning and consultation',
+                        'Fair distribution of household tasks',
+                        'Consistent rules and boundaries for children',
+                        'Effective communication systems'
+                    ],
+                    benefits: [
+                        'Reduces confusion and conflict',
+                        'Teaches children responsibility and discipline',
+                        'Creates efficient household operations',
+                        'Builds mutual respect and cooperation',
+                        'Establishes predictable, stable environment'
+                    ]
+                },
+                3: {
+                    title: 'Intellectual Balance (Fikr)',
+                    icon: '📚',
+                    description: 'A shared intellectual framework based on Islamic values helps families make decisions and navigate life challenges together.',
+                    practices: [
+                        'Regular family discussions about Islamic values',
+                        'Studying Quran and Hadith together',
+                        'Discussing current events from Islamic perspective',
+                        'Encouraging critical thinking within Islamic framework',
+                        'Setting family goals based on Islamic principles'
+                    ],
+                    benefits: [
+                        'Develops strong Islamic identity',
+                        'Improves decision-making abilities',
+                        'Creates unity in family vision and purpose',
+                        'Prepares children for life challenges',
+                        'Strengthens faith through intellectual engagement'
+                    ]
+                },
+                4: {
+                    title: 'Lineage (Nasab)',
+                    icon: '🌳',
+                    description: 'Maintaining strong family identity and connections to extended family and community provides roots and belonging that strengthen the family unit.',
+                    practices: [
+                        'Maintaining ties with extended family',
+                        'Learning family history and Islamic heritage',
+                        'Participating in community activities',
+                        'Teaching children about their lineage',
+                        'Preserving family traditions and Islamic culture'
+                    ],
+                    benefits: [
+                        'Provides sense of identity and belonging',
+                        'Creates support network for family',
+                        'Preserves Islamic heritage and culture',
+                        'Strengthens community bonds',
+                        'Gives children strong foundation and roots'
+                    ]
+                }
+            };
+            
+            const pillar = pillarData[pillarNumber];
+            
+            contentContainer.innerHTML = `
+                <div class="flex items-center mb-6">
+                    <div class="text-4xl mr-4">${pillar.icon}</div>
+                    <h3 class="font-display text-2xl font-bold text-gray-900">${pillar.title}</h3>
+                </div>
+                
+                <p class="text-gray-700 mb-8">${pillar.description}</p>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <h4 class="font-semibold text-gray-900 mb-4">Key Practices:</h4>
+                        <ul class="space-y-2">
+                            ${pillar.practices.map(practice => `
+                                <li class="flex items-start">
+                                    <span class="text-teal-600 mr-2">•</span>
+                                    <span class="text-gray-700">${practice}</span>
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-semibold text-gray-900 mb-4">Benefits:</h4>
+                        <ul class="space-y-2">
+                            ${pillar.benefits.map(benefit => `
+                                <li class="flex items-start">
+                                    <span class="text-yellow-600 mr-2">•</span>
+                                    <span class="text-gray-700">${benefit}</span>
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+                </div>
+            `;
+            
+            detailsContainer.classList.remove('hidden');
+            
+            // Animate the details appearance
+            anime({
+                targets: detailsContainer,
+                opacity: [0, 1],
+                translateY: [30, 0],
+                duration: 500,
+                easing: 'easeOutQuart'
+            });
+            
+            // Scroll to details
+            detailsContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        // Flip role cards
+        function flipCard(card, role) {
+            card.classList.toggle('flipped');
+        }
+    </script>
+</body>
+</html>

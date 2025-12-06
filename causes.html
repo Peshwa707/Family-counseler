@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Causes of Family Breakdown - Islamic Perspective | Shaykh Atif Ahmed</title>
+    <meta name="description" content="Understand the spiritual, psychological, and cultural causes of family disintegration from an Islamic perspective. Learn how modern challenges affect family unity.">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Animation Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/splitting@1.0.6/dist/splitting.css">
+    <script src="https://unpkg.com/splitting@1.0.6/dist/splitting.min.js"></script>
+    
+    <style>
+        :root {
+            --primary-teal: #2C5F5D;
+            --warm-gold: #D4AF37;
+            --soft-sage: #9CAF88;
+            --warm-cream: #FAF7F0;
+            --charcoal: #2D3748;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--warm-cream);
+            color: var(--charcoal);
+            line-height: 1.6;
+        }
+        
+        .font-display {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .font-arabic {
+            font-family: 'Amiri', serif;
+        }
+        
+        .bg-pattern {
+            background-image: url('resources/islamic-pattern-bg.png');
+            background-size: 200px 200px;
+            background-repeat: repeat;
+            background-opacity: 0.1;
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, var(--primary-teal) 0%, var(--soft-sage) 100%);
+        }
+        
+        .text-gradient {
+            background: linear-gradient(135deg, var(--primary-teal), var(--warm-gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(44, 95, 93, 0.15);
+        }
+        
+        .reveal-text {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: var(--warm-gold);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .cause-card {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .cause-card.expanded {
+            transform: scale(1.02);
+        }
+        
+        .cause-details {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+        
+        .cause-details.show {
+            max-height: 500px;
+        }
+        
+        .tip-card {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .tip-card:hover {
+            transform: rotateY(5deg);
+        }
+        
+        .tip-content {
+            backface-visibility: hidden;
+        }
+    </style>
+</head>
+<body class="bg-pattern">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white/90 backdrop-blur-sm z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <h1 class="font-display text-xl font-bold text-gradient">حكمة الأسرة</h1>
+                    <span class="ml-2 text-sm text-gray-600">Family Wisdom</span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="index.html" class="nav-link text-gray-600 hover:text-gray-900">Home</a>
+                        <a href="causes.html" class="nav-link text-gray-900 font-medium">Causes</a>
+                        <a href="solutions.html" class="nav-link text-gray-600 hover:text-gray-900">Solutions</a>
+                        <a href="resources.html" class="nav-link text-gray-600 hover:text-gray-900">Resources</a>
+                    </div>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-gray-600 hover:text-gray-900">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="index.html" class="block px-3 py-2 text-gray-600 hover:text-gray-900">Home</a>
+                <a href="causes.html" class="block px-3 py-2 text-gray-900 font-medium">Causes</a>
+                <a href="solutions.html" class="block px-3 py-2 text-gray-600 hover:text-gray-900">Solutions</a>
+                <a href="resources.html" class="block px-3 py-2 text-gray-600 hover:text-gray-900">Resources</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-[60vh] flex items-center justify-center overflow-hidden pt-16">
+        <div class="absolute inset-0 hero-gradient opacity-90"></div>
+        <div class="absolute inset-0">
+            <img src="https://kimi-web-img.moonshot.cn/img/images.rawpixel.com/c9f6736af4b547e931264c754d89a72269b67504.jpg" 
+                 alt="Muslim family challenges" 
+                 class="w-full h-full object-cover opacity-30">
+        </div>
+        
+        <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 reveal-text" data-splitting>
+                Understanding Family Breakdown
+            </h1>
+            <p class="text-xl md:text-2xl text-white/90 mb-8 reveal-text font-light">
+                Identifying the spiritual, psychological, and cultural causes of family disintegration in modern times
+            </p>
+        </div>
+    </section>
+
+    <!-- Introduction -->
+    <section class="py-20 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="font-display text-3xl md:text-4xl font-bold text-gradient mb-8 reveal-text">
+                The Root Causes of Family Disintegration
+            </h2>
+            <p class="text-lg text-gray-600 mb-12 reveal-text">
+                Shaykh Atif Ahmed identifies several interconnected factors that contribute to the breakdown of family relationships in contemporary society. Understanding these causes is the first step toward healing and restoration.
+            </p>
+            
+            <div class="bg-gray-50 rounded-xl p-8 reveal-text">
+                <blockquote class="font-display text-xl italic text-gray-700 mb-4">
+                    "When the remembrance of Allah leaves the home, ego takes its place. The absence of prayer, Qur'an, and dhikr weakens the family's moral foundation."
+                </blockquote>
+                <cite class="text-gray-500">— Shaykh Atif Ahmed</cite>
+            </div>
+        </div>
+    </section>
+
+    <!-- Five Main Causes -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="font-display text-3xl md:text-4xl font-bold text-gradient text-center mb-16">
+                Five Primary Causes of Family Breakdown
+            </h2>
+            
+            <div class="space-y-8">
+                <!-- Cause 1: Loss of Spiritual Connection -->
+                <div class="cause-card bg-white rounded-xl shadow-lg overflow-hidden" onclick="toggleCause(1)">
+                    <div class="p-8">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-4">
+                                <div class="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center">
+                                    <span class="text-2xl">🕌</span>
+                                </div>
+                                <div>
+                                    <h3 class="font-display text-xl font-semibold text-gray-900">Loss of Spiritual Connection</h3>
+                                    <p class="text-gray-600">When divine remembrance leaves the home</p>
+                                </div>
+                            </div>
+                            <div class="text-gray-400">
+                                <svg class="w-6 h-6 transform transition-transform" id="arrow-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                            </div>
+                        </div>
+                        
+                        <div class="cause-details mt-6" id="details-1">
+                            <div class="bg-red-50 p-6 rounded-lg">
+                                <p class="text-gray-700 mb-4">
+                                    The foundation of any Islamic household is its connection to Allah through regular prayer, Quranic recitation, and dhikr. When these practices diminish or disappear entirely, the spiritual vacuum is quickly filled by ego, materialism, and negative influences.
+                                </p>
+                                <h4 class="font-semibold text-gray-900 mb-2">Symptoms include:</h4>
+                                <ul class="list-disc list-inside text-gray-700 space-y-1">
+                                    <li>Family members praying individually rather than together</li>
+                                    <li>Quran gathering dust on shelves rather than being read</li>
+                                    <li>Conversations dominated by worldly matters with no mention of Allah</li>
+                                    <li>Increased arguments and decreased patience</li>
+                                    <li>Children showing disinterest in Islamic teachings</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cause 2: Leadership Vacuum -->
+                <div class="cause-card bg-white rounded-xl shadow-lg overflow-hidden" onclick="toggleCause(2)">
+                    <div class="p-8">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-4">
+                                <div class="w-12 h-12 bg-orange-100 rounded-full flex items-center justify-center">
+                                    <span class="text-2xl">👑</span>
+                                </div>
+                                <div>
+                                    <h3 class="font-display text-xl font-semibold text-gray-900">Leadership Vacuum</h3>
+                                    <p class="text-gray-600">A home without responsible guidance collapses</p>
+                                </div>
+                            </div>
+                            <div class="text-gray-400">
+                                <svg class="w-6 h-6 transform transition-transform" id="arrow-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                            </div>
+                        </div>
+                        
+                        <div class="cause-details mt-6" id="details-2">
+                            <div class="bg-orange-50 p-6 rounded-lg">
+                                <p class="text-gray-700 mb-4">
+                                    Islamic family structure requires wise leadership from both parents - the father through moral and disciplinary guidance, and the mother through emotional wisdom and nurturing. When either parent abdicates their role or when leadership becomes authoritarian rather than merciful, the family structure weakens.
+                                </p>
+                                <h4 class="font-semibold text-gray-900 mb-2">Warning signs:</h4>
+                                <ul class="list-disc list-inside text-gray-700 space-y-1">
+                                    <li>Children making major decisions without parental guidance</li>
+                                    <li>Parents disagreeing on fundamental values in front of children</li>
+                                    <li>One parent dominating all decisions without consultation</li>
+                                    <li>Lack of consistent rules and boundaries</li>
+                                    <li>Parents seeking friendship rather than guidance with children</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cause 3: Materialism and Comparison -->
+                <div class="cause-card bg-white rounded-xl shadow-lg overflow-hidden" onclick="toggleCause(3)">
+                    <div class="p-8">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-4">
+                                <div class="w-12 h-12 bg-yellow-100 rounded-full flex items-center justify-center">
+                                    <span class="text-2xl">💰</span>
+                                </div>
+                                <div>
+                                    <h3 class="font-display text-xl font-semibold text-gray-900">Materialism and Comparison</h3>
+                                    <p class="text-gray-600">When homes become arenas of competition</p>
+                                </div>
+                            </div>
+                            <div class="text-gray-400">
+                                <svg class="w-6 h-6 transform transition-transform" id="arrow-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                            </div>
+                        </div>
+                        
+                        <div class="cause-details mt-6" id="details-3">
+                            <div class="bg-yellow-50 p-6 rounded-lg">
+                                <p class="text-gray-700 mb-4">
+                                    Social media and consumer culture have transformed homes from sanctuaries of love into competitive arenas where family members compare themselves to unrealistic standards. This constant comparison breeds dissatisfaction, jealousy, and resentment.
+                                </p>
+                                <h4 class="font-semibold text-gray-900 mb-2">Common manifestations:</h4>
+                                <ul class="list-disc list-inside text-gray-700 space-y-1">
+                                    <li>Parents comparing their children to others' achievements</li>
+                                    <li>Spouses comparing their marriage to social media portrayals</li>
+                                    <li>Children feeling inadequate due to material possessions</li>
+                                    <li>Family spending beyond means to maintain appearances</li>
+                                    <li>Loss of contentment and gratitude (shukr)</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cause 4: Educational and Cultural Corruption -->
+                <div class="cause-card bg-white rounded-xl shadow-lg overflow-hidden" onclick="toggleCause(4)">
+                    <div class="p-8">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-4">
+                                <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center">
+                                    <span class="text-2xl">📱</span>
+                                </div>
+                                <div>
+                                    <h3 class="font-display text-xl font-semibold text-gray-900">Educational and Cultural Corruption</h3>
+                                    <p class="text-gray-600">Subtle promotion of rebellion and detachment</p>
+                                </div>
+                            </div>
+                            <div class="text-gray-400">
+                                <svg class="w-6 h-6 transform transition-transform" id="arrow-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                            </div>
+                        </div>
+                        
+                        <div class="cause-details mt-6" id="details-4">
+                            <div class="bg-purple-50 p-6 rounded-lg">
+                                <p class="text-gray-700 mb-4">
+                                    Modern education systems and entertainment media often promote values that directly contradict Islamic teachings. Children are taught individualism over community, skepticism over faith, and instant gratification over patience and sacrifice.
+                                </p>
+                                <h4 class="font-semibold text-gray-900 mb-2">Areas of concern:</h4>
+                                <ul class="list-disc list-inside text-gray-700 space-y-1">
+                                    <li>School curricula that undermine religious beliefs</li>
+                                    <li>Entertainment that normalizes haram relationships</li>
+                                    <li>Social media encouraging inappropriate behavior</li>
+                                    <li>Peer groups that mock Islamic practices</li>
+                                    <li>Teachers or influencers promoting secular worldviews</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cause 5: Erosion of Communication -->
+                <div class="cause-card bg-white rounded-xl shadow-lg overflow-hidden" onclick="toggleCause(5)">
+                    <div class="p-8">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-4">
+                                <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
+                                    <span class="text-2xl">💬</span>
+                                </div>
+                                <div>
+                                    <h3 class="font-display text-xl font-semibold text-gray-900">Erosion of Communication</h3>
+                                    <p class="text-gray-600">The art of listening has vanished</p>
+                                </div>
+                            </div>
+                            <div class="text-gray-400">
+                                <svg class="w-6 h-6 transform transition-transform" id="arrow-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                            </div>
+                        </div>
+                        
+                        <div class="cause-details mt-6" id="details-5">
+                            <div class="bg-blue-50 p-6 rounded-lg">
+                                <p class="text-gray-700 mb-4">
+                                    Modern technology and busy lifestyles have destroyed the art of meaningful conversation. Family members may share a physical space but live in separate digital worlds, leading to misunderstandings that grow into lasting resentments.
+                                </p>
+                                <h4 class="font-semibold text-gray-900 mb-2">Communication breakdown signs:</h4>
+                                <ul class="list-disc list-inside text-gray-700 space-y-1">
+                                    <li>Family meals dominated by individual device use</li>
+                                    <li>Important discussions happening through text rather than face-to-face</li>
+                                    <li>Assumptions made without seeking clarification</li>
+                                    <li>Small disagreements escalating into major conflicts</li>
+                                    <li>Lack of regular family meetings or check-ins</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Communication Tips Generator -->
+    <section class="py-20 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="font-display text-3xl md:text-4xl font-bold text-gradient mb-6">
+                    Communication Tips from Islamic Teachings
+                </h2>
+                <p class="text-lg text-gray-600">
+                    Click the cards below to discover practical communication strategies based on Quranic principles and Prophetic examples.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="tip-card bg-gradient-to-br from-teal-50 to-teal-100 p-6 rounded-xl border-2 border-teal-200" onclick="showTip(1)">
+                    <div class="tip-content">
+                        <div class="text-center mb-4">
+                            <span class="text-3xl">🎧</span>
+                            <h3 class="font-display text-lg font-semibold text-teal-800 mt-2">Active Listening</h3>
+                        </div>
+                        <p class="text-teal-700 text-center">The Art of Truly Hearing</p>
+                        <div id="tip-1" class="hidden mt-4 p-4 bg-white rounded-lg">
+                            <p class="text-gray-700">The Prophet ﷺ would turn his full attention to speakers, showing complete presence. Practice putting away distractions, maintaining eye contact, and reflecting back what you hear before responding.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tip-card bg-gradient-to-br from-yellow-50 to-yellow-100 p-6 rounded-xl border-2 border-yellow-200" onclick="showTip(2)">
+                    <div class="tip-content">
+                        <div class="text-center mb-4">
+                            <span class="text-3xl">🤲</span>
+                            <h3 class="font-display text-lg font-semibold text-yellow-800 mt-2">Forgiveness</h3>
+                        </div>
+                        <p class="text-yellow-700 text-center">Letting Go of Resentment</p>
+                        <div id="tip-2" class="hidden mt-4 p-4 bg-white rounded-lg">
+                            <p class="text-gray-700">Allah says in the Quran: "But whoever forgives and makes reconciliation, his reward is due from Allah." (42:40) Make forgiveness a daily practice, not just for major offenses but for daily irritations.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tip-card bg-gradient-to-br from-green-50 to-green-100 p-6 rounded-xl border-2 border-green-200" onclick="showTip(3)">
+                    <div class="tip-content">
+                        <div class="text-center mb-4">
+                            <span class="text-3xl">🙏</span>
+                            <h3 class="font-display text-lg font-semibold text-green-800 mt-2">Gratitude</h3>
+                        </div>
+                        <p class="text-green-700 text-center">Expressing Thanks Daily</p>
+                        <div id="tip-3" class="hidden mt-4 p-4 bg-white rounded-lg">
+                            <p class="text-gray-700">The Prophet ﷺ said: "Whoever does not thank people has not thanked Allah." Make it a habit to express specific gratitude to family members daily, acknowledging both their efforts and their presence in your life.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tip-card bg-gradient-to-br from-purple-50 to-purple-100 p-6 rounded-xl border-2 border-purple-200" onclick="showTip(4)">
+                    <div class="tip-content">
+                        <div class="text-center mb-4">
+                            <span class="text-3xl">⚖️</span>
+                            <h3 class="font-display text-lg font-semibold text-purple-800 mt-2">Fair Resolution</h3>
+                        </div>
+                        <p class="text-purple-700 text-center">Justice in Disagreements</p>
+                        <div id="tip-4" class="hidden mt-4 p-4 bg-white rounded-lg">
+                            <p class="text-gray-700">When conflicts arise, follow the Islamic principle of justice. Listen to all sides, seek compromise, and prioritize the well-being of the family over individual ego. Remember that sometimes being kind is more important than being right.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="py-20 hero-gradient">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="font-display text-3xl md:text-4xl font-bold text-white mb-6">
+                Ready to Heal Your Family?
+            </h2>
+            <p class="text-xl text-white/90 mb-8">
+                Understanding the causes is the first step. Discover Islamic solutions to restore peace and unity in your home.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="solutions.html" class="bg-white text-teal-800 px-8 py-4 rounded-lg font-semibold hover:bg-gray-100 transition-all duration-300 transform hover:scale-105">
+                    Explore Solutions
+                </a>
+                <a href="resources.html" class="border-2 border-white text-white px-8 py-4 rounded-lg font-semibold hover:bg-white hover:text-teal-800 transition-all duration-300">
+                    Get Resources
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <div class="mb-6">
+                    <h3 class="font-display text-2xl font-bold text-gradient mb-2">حكمة الأسرة</h3>
+                    <p class="text-gray-400">Family Wisdom in the Light of Islam</p>
+                </div>
+                
+                <div class="border-t border-gray-700 pt-6">
+                    <p class="text-gray-400 mb-4">
+                        "May Allah bless our homes with love, patience, and guidance, and protect them from the whispers of Shaytan."
+                    </p>
+                    <p class="text-sm text-gray-500">
+                        © 2024 Islamic Family Guidance. Educational content based on Shaykh Atif Ahmed's teachings.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize animations
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeAnimations();
+            initializeMobileMenu();
+        });
+
+        function initializeAnimations() {
+            // Initialize Splitting.js for text animations
+            Splitting();
+            
+            // Animate hero text on load
+            anime.timeline({
+                easing: 'easeOutExpo',
+                duration: 1000
+            })
+            .add({
+                targets: '.reveal-text',
+                opacity: [0, 1],
+                translateY: [30, 0],
+                delay: anime.stagger(200)
+            });
+            
+            // Animate cause cards on scroll
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        anime({
+                            targets: entry.target,
+                            opacity: [0, 1],
+                            translateY: [50, 0],
+                            duration: 800,
+                            easing: 'easeOutQuart'
+                        });
+                    }
+                });
+            });
+            
+            document.querySelectorAll('.cause-card').forEach(card => {
+                observer.observe(card);
+            });
+        }
+
+        // Mobile Menu
+        function initializeMobileMenu() {
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+        }
+
+        // Toggle cause details
+        function toggleCause(causeNumber) {
+            const details = document.getElementById(`details-${causeNumber}`);
+            const arrow = document.getElementById(`arrow-${causeNumber}`);
+            const card = details.closest('.cause-card');
+            
+            if (details.classList.contains('show')) {
+                details.classList.remove('show');
+                arrow.style.transform = 'rotate(0deg)';
+                card.classList.remove('expanded');
+            } else {
+                // Close all other open causes
+                document.querySelectorAll('.cause-details.show').forEach(detail => {
+                    detail.classList.remove('show');
+                });
+                document.querySelectorAll('.cause-card.expanded').forEach(c => {
+                    c.classList.remove('expanded');
+                });
+                document.querySelectorAll('[id^="arrow-"]').forEach(a => {
+                    a.style.transform = 'rotate(0deg)';
+                });
+                
+                // Open selected cause
+                details.classList.add('show');
+                arrow.style.transform = 'rotate(180deg)';
+                card.classList.add('expanded');
+            }
+        }
+
+        // Show communication tip
+        function showTip(tipNumber) {
+            const tip = document.getElementById(`tip-${tipNumber}`);
+            if (tip.classList.contains('hidden')) {
+                // Hide all other tips
+                document.querySelectorAll('[id^="tip-"]').forEach(t => {
+                    t.classList.add('hidden');
+                });
+                
+                // Show selected tip
+                tip.classList.remove('hidden');
+                
+                // Animate tip appearance
+                anime({
+                    targets: tip,
+                    opacity: [0, 1],
+                    scale: [0.9, 1],
+                    duration: 300,
+                    easing: 'easeOutQuart'
+                });
+            } else {
+                tip.classList.add('hidden');
+            }
+        }
+    </script>
+</body>
+</html>

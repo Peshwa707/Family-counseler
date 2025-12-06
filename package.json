@@ -1,0 +1,47 @@
+{
+  "name": "islamic-family-guidance",
+  "version": "1.0.0",
+  "description": "A comprehensive web application based on Shaykh Atif Ahmed's teachings about solving family issues in Islam",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "dev": "python -m http.server 8000",
+    "build": "echo 'Static site - no build process needed'",
+    "test": "echo 'Tests not implemented yet'",
+    "lint": "echo 'Linting not implemented yet'",
+    "format": "echo 'Formatting not implemented yet'"
+  },
+  "keywords": [
+    "islam",
+    "family",
+    "guidance",
+    "shaykh-atif-ahmed",
+    "muslim",
+    "marriage",
+    "parenting",
+    "islamic-teachings",
+    "family-counseling",
+    "spiritual-growth"
+  ],
+  "author": "Islamic Family Guidance Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/islamic-family-guidance.git"
+  },
+  "bugs": {
+    "url": "https://github.com/your-username/islamic-family-guidance/issues"
+  },
+  "homepage": "https://your-username.github.io/islamic-family-guidance/",
+  "dependencies": {},
+  "devDependencies": {},
+  "engines": {
+    "node": ">=14.0.0",
+    "npm": ">=6.0.0"
+  },
+  "browserslist": [
+    "defaults",
+    "not IE 11",
+    "not IE_Mob 11"
+  ]
+}
